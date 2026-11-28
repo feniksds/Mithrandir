@@ -1,0 +1,45 @@
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = Mouse
+ClassGuid   = {4D36E96F-E325-11CE-BFC1-08002BE10318}
+Provider    = %ManufacturerName%
+CatalogFile = Mithrandir.cat
+DriverVer   = 07/11/2026,1.0.3.8
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 12 ; %windir%\system32\drivers directory
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+Mithrandir.sys  = 1,,
+
+[DefaultInstall.NTamd64]
+CopyFiles = DriverFiles
+AddReg    = Mithrandir_Filter_AddReg
+
+[DefaultInstall.NTamd64.Services]
+AddService = Mithrandir, 0x00000002, Mithrandir_Service_Inst
+
+[DriverFiles]
+Mithrandir.sys
+
+[Mithrandir_Service_Inst]
+DisplayName    = %ServiceName%
+Description    = %ServiceDesc%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %12%\Mithrandir.sys
+
+[Mithrandir_Filter_AddReg]
+;upperfilter between  mouclass and mouHID  
+HKLM, System\CurrentControlSet\Control\Class\{4D36E96F-E325-11CE-BFC1-08002BE10318}, UpperFilters, 0x00010000, "Mithrandir", "mouclass"
+
+[Strings]
+ManufacturerName="Mithrandir Anti-Cheat"
+DiskName="Mithrandir Installation Disk"
+ServiceName="Mithrandir"
+ServiceDesc="Mithrandir Hardware Mismatch Filter"
